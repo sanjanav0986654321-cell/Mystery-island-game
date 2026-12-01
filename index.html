@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mystery Island</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  color: white;
+  background: linear-gradient(#075985, #064e3b);
+  min-height: 100vh;
+}
+.game {
+  padding: 35px 20px;
+  max-width: 500px;
+  margin: auto;
+}
+h1 {
+  font-size: 35px;
+  color: #ffe082;
+}
+.island {
+  font-size: 85px;
+  margin: 25px;
+}
+p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border: none;
+  border-radius: 12px;
+  background: #fbbf24;
+  color: #172554;
+  font-size: 17px;
+  font-weight: bold;
+}
+button:active {
+  background: #fde68a;
+}
+#story {
+  background: #ffffff20;
+  padding: 18px;
+  border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+<div class="game">
+
+<h1>🌴 MYSTERY ISLAND</h1>
+<div class="island">🏝️</div>
+
+<div id="story">
+<p>Welcome, Explorer!</p>
+<p>You are trapped on a mysterious island.</p>
+<p>Find the hidden treasure to escape!</p>
+</div>
+
+<div id="choices">
+<button onclick="startGame()">START ADVENTURE 🚀</button>
+</div>
+
+<p id="score">⭐ Treasure points: 0</p>
+
+</div>
+
+<script>
+let points = 0;
+
+function startGame() {
+  showScene(
+    "You discover a mysterious forest. Which way will you go?",
+    "🌳 Forest",
+    "🌊 Beach",
+    forest,
+    beach
+  );
+}
+
+function showScene(story, a, b, fnA, fnB) {
+  document.getElementById("story").innerHTML =
+    "<p>" + story + "</p>";
+
+  document.getElementById("choices").innerHTML =
+    "<button onclick='choiceA()'>" + a + "</button>" +
+    "<button onclick='choiceB()'>" + b + "</button>";
+
+  window.choiceA = fnA;
+  window.choiceB = fnB;
+}
+
+function forest() {
+  points += 10;
+  showScene(
+    "You find an old treasure map! 🗺️ Where will you go?",
+    "🗻 Mountain",
+    "🕳️ Cave",
+    mountain,
+    cave
+  );
+}
+
+function beach() {
+  points += 5;
+  showScene(
+    "You discover a mysterious bottle with a clue!",
+    "🗻 Mountain",
+    "🕳️ Cave",
+    mountain,
+    cave
+  );
+}
+
+function mountain() {
+  points += 10;
+  finish("You found the secret treasure on the mountain! 🏆");
+}
+
+function cave() {
+  points += 15;
+  finish("Amazing! You discovered the hidden treasure inside the cave! 💎");
+}
+
+function finish(message) {
+  document.getElementById("story").innerHTML =
+    "<h2>🎉 YOU WON!</h2><p>" + message + "</p>";
+
+  document.getElementById("choices").innerHTML =
+    "<button onclick='restart()'>PLAY AGAIN 🔄</button>";
+
+  document.getElementById("score").innerHTML =
+    "⭐ Treasure points: " + points;
+}
+
+function restart() {
+  points = 0;
+  document.getElementById("score").innerHTML =
+    "⭐ Treasure points: 0";
+  startGame();
+}
+</script>
+
+</body>
+</html>
